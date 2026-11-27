@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SudoCop · Sudoku de crímenes de terror</title>
+<meta name="description" content="SudoCop: puzle de lógica con aire de sudoku donde eres el detective. 5 escenarios de terror, 50 casos, 20 sospechosos y 3 dificultades.">
+<meta property="og:title" content="SudoCop · Sudoku de crímenes de terror">
+<meta property="og:description" content="Coloca a los sospechosos, escucha sus declaraciones y descubre quién estaba a solas con la víctima.">
+<meta property="og:image" content="img/og-es.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#09090a">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:"Orbitron";src:url("fonts/orbitron.ttf") format("truetype");font-weight:400 900;font-display:swap}
+:root{--ink:#09090a;--panel:#1a1810;--panel2:#26220f;--yellow:#ffd21f;--yellow2:#ffb800;--paper:#f6f1dc;--muted:#aba28c;--red:#ff3050;--blue:#4f8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Orbitron",system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+/* fondo con neones y cinta */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(60vw 50vh at 100% 0,rgba(79,140,255,.22),transparent 70%),
+ radial-gradient(60vw 50vh at 0 100%,rgba(255,48,80,.20),transparent 70%),
+ linear-gradient(#09090a,#14110a)}
+.tape{height:34px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 22px,#0a0a0a 22px 44px);animation:slide 3s linear infinite;background-size:62px 62px}
+@keyframes slide{to{background-position:62px 0}}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid #2a2615}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:10px}
+.brand b{color:var(--yellow)}
+nav.links{margin-left:auto;display:flex;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav.links a:hover{color:var(--yellow)}
+.lang{display:flex;gap:4px;margin-left:8px}
+.lang button{font:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);background:transparent;border:1px solid #3a341a;border-radius:8px;padding:6px 10px;cursor:pointer}
+.lang button.on{background:var(--yellow);color:#0a0a0a;border-color:var(--yellow)}
+@media(max-width:780px){nav.links{display:none}.lang{margin-left:auto}}
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:12px;font:inherit;font-weight:800;font-size:14px;letter-spacing:.06em;padding:15px 24px;border-radius:16px;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn svg{width:26px;height:26px;flex:none}
+.btn small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;opacity:.75;text-transform:uppercase}
+.btn.play{background:linear-gradient(var(--yellow),var(--yellow2));color:#0a0a0a;box-shadow:0 6px 0 #8a6a00,0 14px 30px rgba(255,210,31,.25)}
+.btn.mac{background:#17140a;color:var(--yellow);border-color:var(--yellow);box-shadow:0 6px 0 #3a3210}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px)}
+.btn.off{opacity:.55;pointer-events:none;box-shadow:none;filter:grayscale(.4)}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+/* hero */
+.hero{padding:56px 0 70px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:#0a0a0a;border:2px solid var(--yellow);color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.2em;padding:6px 12px;border-radius:6px;text-transform:uppercase}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;font-weight:900;margin:18px 0 18px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--yellow);text-shadow:0 0 28px rgba(255,210,31,.35)}
+.lead{font-size:clamp(15px,1.8vw,19px);color:#d9d2bb;max-width:34em}
+.phone{position:relative;justify-self:center;width:min(300px,70vw);aspect-ratio:9/19;border-radius:38px;padding:9px;background:#0b0b0b;border:3px solid #e6e6e6;box-shadow:0 0 0 7px #151515,0 30px 70px rgba(0,0,0,.6),0 0 90px rgba(255,210,31,.12)}
+.phone img,.phone video{width:100%;height:100%;object-fit:cover;border-radius:29px;background:#000}
+.hero .phone{transform:rotate(3deg)}
+.float{position:absolute;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6));animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr;text-align:center}.cta{justify-content:center}.lead{margin:auto}.hero .phone{margin-top:20px}}
+/* secciones */
+section{padding:74px 0;overflow-x:clip}
+@media(max-width:600px){.float{display:none}.hero .phone{transform:none}.btn{width:100%;justify-content:center}.cta{width:100%}}
+h2{font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.1;margin-bottom:12px}
+h2 em{font-style:normal;color:var(--yellow)}
+.sub{color:var(--muted);max-width:40em;margin-bottom:38px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(var(--panel),#12100a);border:2px solid #2d2810;border-radius:20px;padding:24px;transition:.2s}
+.card:hover{border-color:var(--yellow);transform:translateY(-4px)}
+.card .ico{font-size:34px;margin-bottom:10px}
+.card h3{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--yellow)}
+.card p{font-size:13px;color:#cfc8b0}
+/* cómo se juega */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.step{background:var(--panel);border-radius:20px;padding:26px 22px 22px;position:relative;border:2px solid #2d2810}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:20px;width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#0a0a0a;display:grid;place-items:center;font-weight:900}
+.step h3{font-size:15px;margin-bottom:6px}.step p{font-size:13px;color:#cfc8b0}
+.rule{margin-top:34px;background:#0a0a0a;border:3px solid var(--yellow);border-radius:16px;padding:20px 24px;text-align:center;font-weight:800;font-size:clamp(14px,2vw,20px);letter-spacing:.04em}
+.rule b{color:var(--yellow)}
+/* escenarios */
+.scn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.scn figure{position:relative;border-radius:18px;overflow:hidden;border:2px solid #2d2810;aspect-ratio:4/5}
+.scn figure:hover{border-color:var(--yellow)}
+.scn img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.scn figure:hover img{transform:scale(1.08)}
+.scn figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.92));font-size:12px;font-weight:800;letter-spacing:.06em}
+.scn figcaption span{display:block;font-size:10px;color:var(--yellow);letter-spacing:.2em;margin-bottom:3px}
+/* personajes */
+.chars{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.chars .row{display:flex;gap:22px;width:max-content;animation:scroll 46s linear infinite}
+.chars img{height:150px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* capturas */
+.shots{display:flex;gap:22px;overflow-x:auto;padding:10px 4px 26px;scroll-snap-type:x mandatory;scrollbar-color:var(--yellow) #1a1810}
+.shots img{height:min(560px,72vh);width:auto;border-radius:22px;border:3px solid #2d2810;scroll-snap-align:center;flex:none}
+/* vídeo */
+.video{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center}
+.video .phone{transform:none}
+@media(max-width:780px){.video{grid-template-columns:1fr;text-align:center}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.stat{background:var(--panel);border:2px solid #2d2810;border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-size:34px;color:var(--yellow);font-weight:900}
+.stat span{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+/* cierre */
+.final{text-align:center;background:linear-gradient(#14110a,#0a0905);border-top:3px solid var(--yellow)}
+.final .cta{justify-content:center}
+.final img.icon{width:120px;height:120px;border-radius:28px;margin:0 auto 22px;border:3px solid var(--yellow);box-shadow:0 0 60px rgba(255,210,31,.25)}
+footer{padding:34px 0 44px;color:var(--muted);font-size:12px;text-align:center}
+footer a{color:var(--yellow)}
+footer p+p{margin-top:8px;font-size:11px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/icon.png" alt=""><span>SUDO<b>COP</b></span></a>
+    <nav class="links">
+      <a href="#como" data-i="nav_how">Cómo se juega</a>
+      <a href="#escenarios" data-i="nav_scn">Escenarios</a>
+      <a href="#capturas" data-i="nav_shots">Capturas</a>
+      <a href="#video" data-i="nav_video">Vídeo</a>
+    </nav>
+    <div class="lang"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="tape"></div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow" data-i="eyebrow">Sudoku de investigación · Terror</span>
+      <h1><span data-i="h1a">¿Quién</span> <em data-i="h1b">es el culpable?</em></h1>
+      <p class="lead" data-i="lead">Eres el detective. Hay un cadáver sobre el tablero y un puñado de sospechosos siniestros: payasos, brujas, vampiros, momias… Escucha sus declaraciones, colócalos en su sitio y descubre quién estaba a solas con la víctima.</p>
+      <div class="cta">
+        <a class="btn play" data-link="play" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 4 2.5z"/></svg><span><small data-i="get">Disponible en</small>Google Play</span></a>
+        <a class="btn mac" data-link="mac" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 16.5V21"/></svg><span><small data-i="getmac">Descárgalo para</small>Mac</span></a>
+      </div>
+    </div>
+    <div style="position:relative;justify-self:center">
+      <div class="phone"><img src="img/cover.jpg" alt="Portada de SudoCop"></div>
+      <img class="float" src="img/chars/05.png" alt="" style="width:90px;left:-58px;bottom:70px">
+      <img class="float" src="img/chars/13.png" alt="" style="width:84px;right:-46px;top:40px;animation-delay:-1.2s">
+      <img class="float" src="img/chars/01.png" alt="" style="width:80px;right:-40px;bottom:30px;animation-delay:-2.1s">
+    </div>
+  </div>
+</section>
+<div class="tape"></div>
+
+<!-- CÓMO SE JUEGA -->
+<section id="como">
+  <div class="wrap">
+    <h2><span data-i="how_t1">Un sudoku con</span> <em data-i="how_t2">cadáver</em></h2>
+    <p class="sub" data-i="how_sub">Cada sospechoso aparece una sola vez y hay una persona por fila y por columna, como en un sudoku. Las declaraciones son verdaderas y te dicen dónde estaba cada uno.</p>
+    <div class="steps">
+      <div class="step"><h3 data-i="s1t">Escucha</h3><p data-i="s1p">Toca a un personaje: «estaba junto a una nevera», «estaba con Aday», «estaba a solas»…</p></div>
+      <div class="step"><h3 data-i="s2t">Deduce</h3><p data-i="s2p">Cada vez que colocas a alguien, su fila y su columna se tachan solas. Anota y descarta con las herramientas.</p></div>
+      <div class="step"><h3 data-i="s3t">Acusa</h3><p data-i="s3p">Envía tu informe. Si todo encaja, descubres al culpable y cierras el caso.</p></div>
+    </div>
+    <div class="rule" data-i="rule">🔎 EL CULPABLE ES QUIEN ESTABA <b>A SOLAS CON LA VÍCTIMA</b></div>
+  </div>
+</section>
+
+<!-- CARACTERÍSTICAS -->
+<section>
+  <div class="wrap">
+    <h2><span data-i="f_t1">Todo lo que</span> <em data-i="f_t2">necesitas</em></h2>
+    <p class="sub" data-i="f_sub">Casos generados con solución única: nada de adivinar, solo deducción.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🏚️</div><h3 data-i="c1t">5 escenarios, 50 casos</h3><p data-i="c1p">Mansión, muelle, callejón, manicomio y cementerio, cada uno con su plano, muebles y ambiente.</p></div>
+      <div class="card"><div class="ico">🎚️</div><h3 data-i="c2t">3 dificultades</h3><p data-i="c2p">Fácil (5 personajes), Normal (6) y Difícil (7). Cada una guarda su propio progreso.</p></div>
+      <div class="card"><div class="ico">💀</div><h3 data-i="c3t">20 sospechosos</h3><p data-i="c3p">Zombis, vampiros, brujas, esqueletos ninja… con nombres guanches y un look cabezón.</p></div>
+      <div class="card"><div class="ico">⭐</div><h3 data-i="c4t">Puntos y estrellas</h3><p data-i="c4p">Puntuación por modo, tiempo y casos resueltos. Pistas para cuando te atasques.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3 data-i="c5t">9 idiomas</h3><p data-i="c5p">Español, inglés, francés, alemán, italiano, portugués, ruso, japonés y chino.</p></div>
+      <div class="card"><div class="ico">📴</div><h3 data-i="c6t">Sin conexión</h3><p data-i="c6p">Juega donde quieras. Música y efectos discretos con control de volumen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESCENARIOS -->
+<section id="escenarios">
+  <div class="wrap">
+    <h2><span data-i="sc_t1">5 lugares</span> <em data-i="sc_t2">de terror</em></h2>
+    <p class="sub" data-i="sc_sub">Supera los 10 casos de cada escenario para cerrar el dossier y desbloquear el siguiente.</p>
+    <div class="scn">
+      <figure><img src="img/scn/0.jpg" alt="" loading="lazy"><figcaption><span data-i="sc">ESCENARIO</span> 1<br><i data-i="sc0">La Mansión Maldita</i></figcaption></figure>
+      <figure><img src="img/scn/1.jpg" alt="" loading="lazy"><figcaption><span data-i="sc">ESCENARIO</span> 2<br><i data-i="sc1">Muelle de Medianoche</i></figcaption></figure>
+      <figure><img src="img/scn/2.jpg" alt="" loading="lazy"><figcaption><span data-i="sc">ESCENARIO</span> 3<br><i data-i="sc2">Callejón Neón</i></figcaption></figure>
+      <figure><img src="img/scn/3.jpg" alt="" loading="lazy"><figcaption><span data-i="sc">ESCENARIO</span> 4<br><i data-i="sc3">Manicomio Abandonado</i></figcaption></figure>
+      <figure><img src="img/scn/4.jpg" alt="" loading="lazy"><figcaption><span data-i="sc">ESCENARIO</span> 5<br><i data-i="sc4">Cementerio Tenebroso</i></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAJES -->
+<section style="padding:30px 0 60px">
+  <div class="wrap"><h2 style="text-align:center"><span data-i="ch_t1">Conoce a los</span> <em data-i="ch_t2">sospechosos</em></h2></div>
+  <div class="chars" aria-hidden="true"><div class="row" id="charRow"></div></div>
+</section>
+
+<!-- CAPTURAS -->
+<section id="capturas">
+  <div class="wrap">
+    <h2><em data-i="sh_t1">Míralo</em> <span data-i="sh_t2">en acción</span></h2>
+    <p class="sub" data-i="sh_sub">Desliza para ver más capturas.</p>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<!-- VÍDEO -->
+<section id="video">
+  <div class="wrap video">
+    <div class="phone"><video id="promo" controls playsinline preload="metadata" poster="video/poster.jpg"><source id="promoSrc" src="video/promo_es.mp4" type="video/mp4"></video></div>
+    <div>
+      <h2><span data-i="v_t1">Resuelve el crimen en</span> <em data-i="v_t2">30 segundos</em></h2>
+      <p class="sub" data-i="v_sub">Mira el tráiler y atrévete a descubrir al culpable.</p>
+      <div class="stats">
+        <div class="stat"><b>50</b><span data-i="st1">casos</span></div>
+        <div class="stat"><b>20</b><span data-i="st2">sospechosos</span></div>
+        <div class="stat"><b>5</b><span data-i="st3">escenarios</span></div>
+        <div class="stat"><b>9</b><span data-i="st4">idiomas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESCARGA -->
+<section class="final" id="descarga">
+  <div class="wrap">
+    <img class="icon" src="img/icon.png" alt="SudoCop">
+    <h2><span data-i="end_t1">¿Estás listo para</span> <em data-i="end_t2">cerrar el caso?</em></h2>
+    <p class="sub" style="margin:0 auto" data-i="end_sub">Descarga SudoCop y demuestra que eres el mejor detective.</p>
+    <div class="cta">
+      <a class="btn play" data-link="play" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 4 2.5z"/></svg><span><small data-i="get">Disponible en</small>Google Play</span></a>
+      <a class="btn mac" data-link="mac" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 16.5V21"/></svg><span><small data-i="getmac">Descárgalo para</small>Mac</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<div class="tape"></div>
+<footer>
+  <div class="wrap">
+    <p>© 2026 SudoCop · <a href="https://github.com/santiatienza-collab/sudocop" target="_blank" rel="noopener">GitHub</a> · <a data-link="privacy" href="#" data-i="privacy">Política de privacidad</a></p>
+    <p data-i="credit">Tipografía Orbitron bajo licencia SIL Open Font License. Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== ENLACES: rellena aquí las URLs. Si una está vacía, el botón sale como «Próximamente». ===== */
+const LINKS = {
+  play: "https://play.google.com/store/apps/details?id=com.sudocop.miapp",
+  mac: "",        // ← pon aquí el enlace de descarga para Mac
+  privacy: ""     // ← política de privacidad (obligatoria en Google Play)
+};
+/* Cuando la app esté publicada en Google Play, cambia esto a true. Hasta entonces el botón sale como «Próximamente». */
+const PLAY_PUBLISHED = false;
+
+const T = {
+  es:{nav_how:"Cómo se juega",nav_scn:"Escenarios",nav_shots:"Capturas",nav_video:"Vídeo",eyebrow:"Sudoku de investigación · Terror",h1a:"¿Quién",h1b:"es el culpable?",
+   lead:"Eres el detective. Hay un cadáver sobre el tablero y un puñado de sospechosos siniestros: payasos, brujas, vampiros, momias… Escucha sus declaraciones, colócalos en su sitio y descubre quién estaba a solas con la víctima.",
+   get:"Disponible en",getmac:"Descárgalo para",soon:"Próximamente",
+   how_t1:"Un sudoku con",how_t2:"cadáver",how_sub:"Cada sospechoso aparece una sola vez y hay una persona por fila y por columna, como en un sudoku. Las declaraciones son verdaderas y te dicen dónde estaba cada uno.",
+   s1t:"Escucha",s1p:"Toca a un personaje: «estaba junto a una nevera», «estaba con Aday», «estaba a solas»…",s2t:"Deduce",s2p:"Cada vez que colocas a alguien, su fila y su columna se tachan solas. Anota y descarta con las herramientas.",s3t:"Acusa",s3p:"Envía tu informe. Si todo encaja, descubres al culpable y cierras el caso.",
+   rule:"🔎 EL CULPABLE ES QUIEN ESTABA <b>A SOLAS CON LA VÍCTIMA</b>",
+   f_t1:"Todo lo que",f_t2:"necesitas",f_sub:"Casos generados con solución única: nada de adivinar, solo deducción.",
+   c1t:"5 escenarios, 50 casos",c1p:"Mansión, muelle, callejón, manicomio y cementerio, cada uno con su plano, muebles y ambiente.",c2t:"3 dificultades",c2p:"Fácil (5 personajes), Normal (6) y Difícil (7). Cada una guarda su propio progreso.",
+   c3t:"20 sospechosos",c3p:"Zombis, vampiros, brujas, esqueletos ninja… con nombres guanches y un look cabezón.",c4t:"Puntos y estrellas",c4p:"Puntuación por modo, tiempo y casos resueltos. Pistas para cuando te atasques.",
+   c5t:"9 idiomas",c5p:"Español, inglés, francés, alemán, italiano, portugués, ruso, japonés y chino.",c6t:"Sin conexión",c6p:"Juega donde quieras. Música y efectos discretos con control de volumen.",
+   sc_t1:"5 lugares",sc_t2:"de terror",sc_sub:"Supera los 10 casos de cada escenario para cerrar el dossier y desbloquear el siguiente.",sc:"ESCENARIO",
+   sc0:"La Mansión Maldita",sc1:"Muelle de Medianoche",sc2:"Callejón Neón",sc3:"Manicomio Abandonado",sc4:"Cementerio Tenebroso",
+   ch_t1:"Conoce a los",ch_t2:"sospechosos",sh_t1:"Míralo",sh_t2:"en acción",sh_sub:"Desliza para ver más capturas.",
+   v_t1:"Resuelve el crimen en",v_t2:"30 segundos",v_sub:"Mira el tráiler y atrévete a descubrir al culpable.",st1:"casos",st2:"sospechosos",st3:"escenarios",st4:"idiomas",
+   end_t1:"¿Estás listo para",end_t2:"cerrar el caso?",end_sub:"Descarga SudoCop y demuestra que eres el mejor detective.",privacy:"Política de privacidad",
+   credit:"Tipografía Orbitron bajo licencia SIL Open Font License. Google Play y el logotipo de Google Play son marcas de Google LLC."},
+  en:{nav_how:"How to play",nav_scn:"Scenes",nav_shots:"Screenshots",nav_video:"Video",eyebrow:"Investigation sudoku · Horror",h1a:"Who is",h1b:"the culprit?",
+   lead:"You're the detective. There's a body on the board and a bunch of sinister suspects: clowns, witches, vampires, mummies… Listen to their statements, put them in place and find out who was alone with the victim.",
+   get:"Get it on",getmac:"Download for",soon:"Coming soon",
+   how_t1:"A sudoku with a",how_t2:"corpse",how_sub:"Every suspect appears exactly once, with one person per row and per column, like in a sudoku. Statements are true and tell you where each one was.",
+   s1t:"Listen",s1p:"Tap a character: “I was next to a fridge”, “I was with Aday”, “I was alone”…",s2t:"Deduce",s2p:"Every time you place someone, their row and column are crossed out automatically. Note and rule out with the tools.",s3t:"Accuse",s3p:"Submit your report. If everything fits, you find the culprit and close the case.",
+   rule:"🔎 THE CULPRIT IS WHOEVER WAS <b>ALONE WITH THE VICTIM</b>",
+   f_t1:"Everything you",f_t2:"need",f_sub:"Every case is generated with a single solution: no guessing, just deduction.",
+   c1t:"5 scenes, 50 cases",c1p:"Mansion, docks, alley, asylum and cemetery, each with its own floor plan, furniture and mood.",c2t:"3 difficulty levels",c2p:"Easy (5 characters), Normal (6) and Hard (7). Each keeps its own progress.",
+   c3t:"20 suspects",c3p:"Zombies, vampires, witches, ninja skeletons… with Guanche names and a big-head look.",c4t:"Points and stars",c4p:"Score by mode, time and solved cases. Hints for when you get stuck.",
+   c5t:"9 languages",c5p:"Spanish, English, French, German, Italian, Portuguese, Russian, Japanese and Chinese.",c6t:"Offline",c6p:"Play anywhere. Subtle music and effects with volume control.",
+   sc_t1:"5 spooky",sc_t2:"places",sc_sub:"Beat all 10 cases in each scene to close the dossier and unlock the next one.",sc:"SCENE",
+   sc0:"The Cursed Mansion",sc1:"Midnight Dock",sc2:"Neon Alley",sc3:"Abandoned Asylum",sc4:"Gloomy Cemetery",
+   ch_t1:"Meet the",ch_t2:"suspects",sh_t1:"See it",sh_t2:"in action",sh_sub:"Swipe to see more screenshots.",
+   v_t1:"Solve the crime in",v_t2:"30 seconds",v_sub:"Watch the trailer and dare to find the culprit.",st1:"cases",st2:"suspects",st3:"scenes",st4:"languages",
+   end_t1:"Ready to",end_t2:"close the case?",end_sub:"Download SudoCop and prove you're the best detective.",privacy:"Privacy policy",
+   credit:"Orbitron typeface under the SIL Open Font License. Google Play and the Google Play logo are trademarks of Google LLC."}
+};
+let lang = (localStorage.getItem("sc_lang") || (navigator.language||"es").slice(0,2)) === "en" ? "en" : "es";
+
+function setLinks(){
+  document.querySelectorAll("[data-link]").forEach(a=>{
+    const k=a.dataset.link; let url=LINKS[k]; if(k==="play" && !PLAY_PUBLISHED) url="";
+    if(url){a.href=url;a.target="_blank";a.rel="noopener";a.classList.remove("off")}
+    else if(k==="privacy"){a.classList.add("hide")}
+    else{a.removeAttribute("href");a.classList.add("off");const s=a.querySelector("small");if(s)s.textContent=T[lang].soon}
+  });
+}
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=T[lang][el.dataset.i]; if(v!==undefined) el.innerHTML=v});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  document.title = lang==="en" ? "SudoCop · Horror crime sudoku" : "SudoCop · Sudoku de crímenes de terror";
+  document.querySelector('meta[property="og:image"]').content = "img/og-"+lang+".png";
+  const src=document.getElementById("promoSrc"); const v=document.getElementById("promo"); const nu="video/promo_"+lang+".mp4";
+  if(!src.src.endsWith(nu)){src.src=nu;v.load()}
+  document.getElementById("shots").innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<img src="img/shots/${lang}/0${i}.jpg" alt="" loading="lazy">`).join("");
+  setLinks();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("sc_lang",lang);render()});
+// personajes en bucle
+const ids=["00","01","02","04","05","06","07","08","09","11","12","13","14","16","17","18","19"];
+document.getElementById("charRow").innerHTML=[...ids,...ids].map(i=>`<img src="img/chars/${i}.png" alt="">`).join("");
+render();
+</script>
+</body>
+</html>
