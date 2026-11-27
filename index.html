@@ -68,9 +68,11 @@ section{padding:74px 0;overflow-x:clip}
 h2{font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.1;margin-bottom:12px}
 h2 em{font-style:normal;color:var(--yellow)}
 .sub{color:var(--muted);max-width:40em;margin-bottom:38px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto}
+.card{text-align:center}
+#nec h2,#nec .sub{text-align:center;margin-left:auto;margin-right:auto}
+@media(max-width:700px){.cards{gap:10px}.card{padding:16px 12px}.card h3{font-size:13px}.card p{font-size:11px}.card .ico{font-size:28px}}
+
 .card{background:linear-gradient(var(--panel),#12100a);border:2px solid #2d2810;border-radius:20px;padding:24px;transition:.2s}
 .card:hover{border-color:var(--yellow);transform:translateY(-4px)}
 .card .ico{font-size:34px;margin-bottom:10px}
@@ -148,9 +150,6 @@ footer p+p{margin-top:8px;font-size:11px}
     </div>
     <div style="position:relative;justify-self:center">
       <div class="phone"><img src="img/cover.jpg" alt="Portada de SudoCop"></div>
-      <img class="float" src="img/chars/05.png" alt="" style="width:90px;left:-58px;bottom:70px">
-      <img class="float" src="img/chars/13.png" alt="" style="width:84px;right:-46px;top:40px;animation-delay:-1.2s">
-      <img class="float" src="img/chars/01.png" alt="" style="width:80px;right:-40px;bottom:30px;animation-delay:-2.1s">
     </div>
   </div>
 </section>
@@ -171,7 +170,7 @@ footer p+p{margin-top:8px;font-size:11px}
 </section>
 
 <!-- CARACTERÍSTICAS -->
-<section>
+<section id="nec">
   <div class="wrap">
     <h2><span data-i="f_t1">Todo lo que</span> <em data-i="f_t2">necesitas</em></h2>
     <p class="sub" data-i="f_sub">Casos generados con solución única: nada de adivinar, solo deducción.</p>
