@@ -12,11 +12,12 @@
 <meta name="theme-color" content="#09090a">
 <link rel="icon" href="img/icon.png">
 <style>
-@font-face{font-family:"Orbitron";src:url("fonts/orbitron.ttf") format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Stardos";src:url("fonts/stardos_bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"SpecialElite";src:url("fonts/special_elite.ttf") format("truetype");font-weight:400;font-display:swap}
 :root{--ink:#09090a;--panel:#1a1810;--panel2:#26220f;--yellow:#ffd21f;--yellow2:#ffb800;--paper:#f6f1dc;--muted:#aba28c;--red:#ff3050;--blue:#4f8cff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:"Orbitron",system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.55;overflow-x:hidden}
+body{font-family:"SpecialElite",system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
@@ -30,7 +31,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 /* cabecera */
 header{position:sticky;top:0;z-index:20;background:rgba(9,9,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid #2a2615}
 .nav{display:flex;align-items:center;gap:20px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em;font-size:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em;font-size:18px}
 .brand img{width:38px;height:38px;border-radius:10px}
 .brand b{color:var(--yellow)}
 nav.links{margin-left:auto;display:flex;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -53,7 +54,8 @@ nav.links a:hover{color:var(--yellow)}
 .hero{padding:56px 0 70px;overflow:hidden}
 .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .eyebrow{display:inline-block;background:#0a0a0a;border:2px solid var(--yellow);color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.2em;padding:6px 12px;border-radius:6px;text-transform:uppercase}
-h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;font-weight:900;margin:18px 0 18px;letter-spacing:.01em}
+h1,h2,h3,.btn,.lang button,.eyebrow{font-family:"Stardos",serif;font-weight:700}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;font-weight:700;margin:18px 0 18px;letter-spacing:.01em}
 h1 em{font-style:normal;color:var(--yellow);text-shadow:0 0 28px rgba(255,210,31,.35)}
 .lead{font-size:clamp(15px,1.8vw,19px);color:#d9d2bb;max-width:34em}
 .phone{position:relative;justify-self:center;width:min(300px,70vw);aspect-ratio:9/19;border-radius:38px;padding:9px;background:#0b0b0b;border:3px solid #e6e6e6;box-shadow:0 0 0 7px #151515,0 30px 70px rgba(0,0,0,.6),0 0 90px rgba(255,210,31,.12)}
@@ -65,7 +67,7 @@ h1 em{font-style:normal;color:var(--yellow);text-shadow:0 0 28px rgba(255,210,31
 /* secciones */
 section{padding:74px 0;overflow-x:clip}
 @media(max-width:600px){.float{display:none}.hero .phone{transform:none}.btn{width:100%;justify-content:center}.cta{width:100%}}
-h2{font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.1;margin-bottom:12px}
+h2{font-size:clamp(26px,4vw,44px);font-weight:700;line-height:1.1;margin-bottom:12px}
 h2 em{font-style:normal;color:var(--yellow)}
 .sub{color:var(--muted);max-width:40em;margin-bottom:38px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto}
@@ -81,7 +83,7 @@ h2 em{font-style:normal;color:var(--yellow)}
 /* cómo se juega */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
 .step{background:var(--panel);border-radius:20px;padding:26px 22px 22px;position:relative;border:2px solid #2d2810}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:20px;width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#0a0a0a;display:grid;place-items:center;font-weight:900}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:20px;width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#0a0a0a;display:grid;place-items:center;font-weight:700}
 .step h3{font-size:15px;margin-bottom:6px}.step p{font-size:13px;color:#cfc8b0}
 .rule{margin-top:34px;background:#0a0a0a;border:3px solid var(--yellow);border-radius:16px;padding:20px 24px;text-align:center;font-weight:800;font-size:clamp(14px,2vw,20px);letter-spacing:.04em}
 .rule b{color:var(--yellow)}
@@ -108,7 +110,7 @@ h2 em{font-style:normal;color:var(--yellow)}
 @media(max-width:780px){.video{grid-template-columns:1fr;text-align:center}}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
 .stat{background:var(--panel);border:2px solid #2d2810;border-radius:16px;padding:18px;text-align:center}
-.stat b{display:block;font-size:34px;color:var(--yellow);font-weight:900}
+.stat b{display:block;font-size:34px;color:var(--yellow);font-weight:700}
 .stat span{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 /* cierre */
 .final{text-align:center;background:linear-gradient(#14110a,#0a0905);border-top:3px solid var(--yellow)}
@@ -250,7 +252,7 @@ footer p+p{margin-top:8px;font-size:11px}
 <footer>
   <div class="wrap">
     <p>© 2026 SudoCop · <a href="https://github.com/santiatienza-collab/sudocop" target="_blank" rel="noopener">GitHub</a> · <a data-link="privacy" href="#" data-i="privacy">Política de privacidad</a></p>
-    <p data-i="credit">Tipografía Orbitron bajo licencia SIL Open Font License. Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
+    <p data-i="credit">Tipografías Stardos Stencil (SIL OFL) y Special Elite (Apache 2.0). Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
   </div>
 </footer>
 
@@ -280,7 +282,7 @@ const T = {
    ch_t1:"Conoce a los",ch_t2:"sospechosos",sh_t1:"Míralo",sh_t2:"en acción",sh_sub:"Desliza para ver más capturas.",
    v_t1:"Resuelve el crimen en",v_t2:"30 segundos",v_sub:"Mira el tráiler y atrévete a descubrir al culpable.",st1:"casos",st2:"sospechosos",st3:"escenarios",st4:"idiomas",
    end_t1:"¿Estás listo para",end_t2:"cerrar el caso?",end_sub:"Descarga SudoCop y demuestra que eres el mejor detective.",privacy:"Política de privacidad",
-   credit:"Tipografía Orbitron bajo licencia SIL Open Font License. Google Play y el logotipo de Google Play son marcas de Google LLC."},
+   credit:"Tipografías Stardos Stencil (SIL OFL) y Special Elite (Apache 2.0). Google Play y el logotipo de Google Play son marcas de Google LLC."},
   en:{nav_how:"How to play",nav_scn:"Scenes",nav_shots:"Screenshots",nav_video:"Video",eyebrow:"Investigation sudoku · Horror",h1a:"Who is",h1b:"the culprit?",
    lead:"You're the detective. There's a body on the board and a bunch of sinister suspects: clowns, witches, vampires, mummies… Listen to their statements, put them in place and find out who was alone with the victim.",
    get:"Get it on",getmac:"Download for",soon:"Coming soon",
@@ -296,7 +298,7 @@ const T = {
    ch_t1:"Meet the",ch_t2:"suspects",sh_t1:"See it",sh_t2:"in action",sh_sub:"Swipe to see more screenshots.",
    v_t1:"Solve the crime in",v_t2:"30 seconds",v_sub:"Watch the trailer and dare to find the culprit.",st1:"cases",st2:"suspects",st3:"scenes",st4:"languages",
    end_t1:"Ready to",end_t2:"close the case?",end_sub:"Download SudoCop and prove you're the best detective.",privacy:"Privacy policy",
-   credit:"Orbitron typeface under the SIL Open Font License. Google Play and the Google Play logo are trademarks of Google LLC."}
+   credit:"Typefaces Stardos Stencil (SIL OFL) and Special Elite (Apache 2.0). Google Play and the Google Play logo are trademarks of Google LLC."}
 };
 let lang = (localStorage.getItem("sc_lang") || (navigator.language||"es").slice(0,2)) === "en" ? "en" : "es";
 

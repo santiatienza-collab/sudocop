@@ -22,5 +22,5 @@ Mientras un enlace esté vacío (o `PLAY_PUBLISHED` sea `false`), el botón se m
 
 ## Licencias
 
-- Tipografía **Orbitron**: SIL Open Font License 1.1 (`fonts/OFL.txt`).
+- Tipografía **Stardos Stencil + Special Elite**: SIL Open Font License 1.1 (`fonts/OFL.txt`).
 - Google Play y el logotipo de Google Play son marcas de Google LLC.
